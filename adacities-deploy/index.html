@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="description" content="Install the AdaCities publishing skill for Claude Code, Codex, or both." />
+    <title>AdaCities publishing skill</title>
+    <style>
+      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20242b; background: #f8f9fb; font-size: 16px; line-height: 1.6; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      button, input { font: inherit; }
+      a { color: #4143ab; text-underline-offset: 4px; }
+      a:hover { color: #272878; }
+      button:focus-visible, a:focus-visible, summary:focus-visible, code:focus-visible, input:focus-visible + span { outline: 3px solid #7375dd; outline-offset: 4px; }
+      .shell { width: min(880px, calc(100% - 48px)); margin: 0 auto; }
+      main { padding: 76px 0 32px; }
+      .skip-link { position: absolute; top: 12px; left: 16px; transform: translateY(-200%); background: white; padding: 8px 16px; z-index: 2; }
+      .skip-link:focus { transform: translateY(0); }
+      h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 52px); line-height: 1.12; letter-spacing: -1.8px; }
+      .hero-copy { max-width: 640px; margin: 0; font-size: 20px; line-height: 1.55; color: #535b68; }
+      .hero { margin-bottom: 38px; }
+      .card { padding: 28px; border: 1px solid #dce0e7; border-radius: 16px; background: #fff; margin-top: 20px; }
+      h2 { margin: 0; font-size: 22px; line-height: 1.35; letter-spacing: -0.35px; }
+      .heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 20px; }
+      .muted, .note { color: #5b6471; }
+      .note { margin: 12px 0 0; }
+      fieldset { padding: 0; border: 0; margin: 0 0 20px; min-width: 0; }
+      legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+      .choices { display: inline-flex; flex-wrap: wrap; gap: 6px; border-radius: 12px; padding: 5px; background: #f0f2f6; }
+      .choice { cursor: pointer; position: relative; }
+      .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .choice span { display: block; padding: 8px 18px; min-height: 44px; border: 1px solid transparent; border-radius: 8px; color: #4a5462; }
+      .choice input:checked + span { background: #fff; border-color: #d8dce5; color: #242742; box-shadow: 0 1px 3px #20242b0a; font-weight: 600; }
+      .command-line { display: flex; gap: 16px; align-items: flex-start; padding: 18px; background: #f6f7fa; border: 1px solid #e1e4eb; border-radius: 10px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; overflow-wrap: anywhere; }
+      .command-line code { flex: 1; min-width: 0; white-space: pre-wrap; line-height: 1.65; }
+      .copy-button { flex: 0 0 auto; min-height: 44px; padding: 8px 16px; border: 1px solid #cdd2df; border-radius: 8px; background: #fff; color: #313b4c; cursor: pointer; font-weight: 600; }
+      .copy-button:hover { background: #ebedf5; border-color: #b3bad0; }
+      .feedback { min-height: 26px; margin: 8px 0 0; color: #285b43; }
+      .feedback.error { color: #a12626; }
+      .invoke-label { margin: 0 0 8px; font-weight: 600; }
+      .invoke + .invoke { margin-top: 16px; }
+      [hidden] { display: none !important; }
+      .setup { padding: 0; }
+      summary { cursor: pointer; font-weight: 600; padding: 22px 28px; font-size: 18px; }
+      summary::marker { color: #697487; }
+      .setup-content { padding: 0 28px 24px; }
+      .setup-content ol { margin: 0; padding-left: 22px; }
+      .setup-content li + li { margin-top: 14px; }
+      .setup-content p { margin: 16px 0 0; }
+      footer { padding: 10px 0 40px; color: #68717e; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+      @media (max-width: 600px) {
+        .shell { width: calc(100% - 32px); }
+        main { padding-top: 40px; }
+        .hero { margin-bottom: 28px; }
+        .hero-copy { font-size: 18px; }
+        .card { padding: 20px; }
+        .command-line { flex-direction: column; padding: 16px; gap: 14px; }
+        .command-line .copy-button { align-self: flex-start; }
+        .choice span { padding: 8px 13px; }
+        .setup { padding: 0; }
+        summary { padding: 20px; }
+        .setup-content { padding: 0 20px 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="shell">
+      <header class="hero">
+        <h1>Publish to AdaCities.</h1>
+        <p class="hero-copy">One shared skill to build, check, and publish your static site. Use it in Claude Code, Codex, or both.</p>
+      </header>
+
+      <section class="card" aria-labelledby="install-title">
+        <div class="heading">
+          <h2 id="install-title">Install the skill</h2>
+          <span class="muted">Run once in your terminal</span>
+        </div>
+        <fieldset>
+          <legend>Install for</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="agent" value="claude-code" checked /><span>Claude Code</span></label>
+            <label class="choice"><input type="radio" name="agent" value="codex" /><span>Codex</span></label>
+            <label class="choice"><input type="radio" name="agent" value="both" /><span>Both</span></label>
+          </div>
+        </fieldset>
+        <div class="command-line">
+          <code id="install-command" tabindex="0">npx skills@latest add amitdialpad/amitdialpad.github.io --skill adacities-deploy -g -a claude-code</code>
+          <button class="copy-button" type="button" data-copy="install-command">Copy command</button>
+        </div>
+        <p id="install-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <p class="note">Requires Node.js 22.20 or newer. The skill is available across your projects.</p>
+        <noscript><p class="note">JavaScript is off. The command above installs for Claude Code. Replace its final <code>claude-code</code> with <code>codex</code>, or use <code>claude-code codex</code> for both.</p></noscript>
+      </section>
+
+      <section class="card" aria-labelledby="use-title">
+        <div class="heading">
+          <h2 id="use-title">Use it in your project</h2>
+        </div>
+        <div class="invoke" data-invoke="claude-code">
+          <p class="invoke-label">Claude Code</p>
+          <div class="command-line">
+            <code id="claude-command" tabindex="0">/adacities-deploy</code>
+            <button class="copy-button" type="button" data-copy="claude-command">Copy</button>
+          </div>
+          <p class="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="invoke" data-invoke="codex" hidden>
+          <p class="invoke-label">Codex</p>
+          <div class="command-line">
+            <code id="codex-command" tabindex="0">$adacities-deploy</code>
+            <button class="copy-button" type="button" data-copy="codex-command">Copy</button>
+          </div>
+          <p class="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <p class="note">Tell your agent which project and AdaCities URL to publish. It checks the build and keeps existing site access unchanged.</p>
+      </section>
+
+      <details class="card setup">
+        <summary>First time publishing to AdaCities?</summary>
+        <div class="setup-content">
+          <ol>
+            <li><strong>Install the official AdaCities CLI.</strong> Follow the <a href="https://adacities.com/cli">CLI guide</a>. It comes from the internal AdaCities repository, not a public npm package.</li>
+            <li><strong>Sign in with your own account.</strong> Run <code>adacities login</code>. Keep your login on your machine; the shared skill contains no credentials.</li>
+            <li><strong>Check site access.</strong> Updating someone else’s site requires edit access. Installing this skill does not grant it.</li>
+          </ol>
+          <p class="muted">Publishing runs locally with Bash, network access, and your own CLI session. A skill uploaded to a hosted chat does not provide those tools.</p>
+        </div>
+      </details>
+    </main>
+    <footer class="shell">
+      <a href="https://github.com/amitdialpad/amitdialpad.github.io/tree/main/skills/adacities-deploy">View the skill on GitHub</a>
+      <a href="https://adacities.com/docs">AdaCities documentation</a>
+    </footer>
+    <script>
+      (() => {
+        const baseCommand = 'npx skills@latest add amitdialpad/amitdialpad.github.io --skill adacities-deploy -g -a ';
+        const installCommand = document.getElementById('install-command');
+        const clearFeedback = () => {
+          document.querySelectorAll('.feedback').forEach((feedback) => {
+            feedback.textContent = '';
+            feedback.classList.remove('error');
+          });
+          document.querySelectorAll('[data-copy]').forEach((button) => {
+            button.textContent = button.dataset.copy === 'install-command' ? 'Copy command' : 'Copy';
+          });
+        };
+        document.querySelectorAll('input[name="agent"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            const agent = radio.value;
+            installCommand.textContent = baseCommand + (agent === 'both' ? 'claude-code codex' : agent);
+            document.querySelectorAll('[data-invoke]').forEach((example) => {
+              example.hidden = agent !== 'both' && example.dataset.invoke !== agent;
+            });
+            clearFeedback();
+          });
+        });
+        document.querySelectorAll('[data-copy]').forEach((button) => {
+          button.addEventListener('click', async () => {
+            const command = document.getElementById(button.dataset.copy);
+            const feedback = button.closest('.invoke, section').querySelector('.feedback');
+            clearFeedback();
+            try {
+              if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+              await navigator.clipboard.writeText(command.textContent);
+              button.textContent = 'Copied';
+              feedback.textContent = 'Copied to clipboard.';
+            } catch {
+              command.focus();
+              const range = document.createRange();
+              range.selectNodeContents(command);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+              feedback.classList.add('error');
+              feedback.textContent = 'Copy didn’t work. The command is selected—press ⌘C or Ctrl+C to copy it.';
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
