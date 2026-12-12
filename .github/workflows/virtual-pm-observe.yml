@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p virtual-pm-qa
-          node --test skills/virtual-pm-contributor/tests/*.test.mjs > virtual-pm-qa/tap.txt 2>&1
+          node --test skills/virtual-pm-contributor/tests/*.test.mjs .github/scripts/workloop-observe.test.mjs > virtual-pm-qa/tap.txt 2>&1
 
       - name: Record the actual QA outcome
         if: always() && steps.checkout.outcome == 'success'

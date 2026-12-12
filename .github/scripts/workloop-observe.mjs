@@ -55,13 +55,17 @@ export async function buildObservation({ env = process.env, git, read = readFile
 
 export async function sendObservation(payload, { endpoint, token, send = fetch } = {}) {
   const parsed = new URL(endpoint);
-  if (parsed.protocol !== 'https:' && !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)) {
-    throw new Error('Workloop observations require HTTPS outside local testing.');
+  const projectObservation = /^\/v1\/projects\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/observations$/;
+  if (parsed.origin !== 'https://workloop-hackathon-amit.netlify.app'
+    || parsed.username || parsed.password || parsed.search || parsed.hash
+    || !projectObservation.test(parsed.pathname) || parsed.href !== endpoint) {
+    throw new Error('Workloop observation endpoint is not the approved private project route.');
   }
   if (!token?.startsWith('wo_')) throw new Error('A project-scoped Workloop observation token is required.');
-  const response = await send(endpoint, { method: 'POST', signal: AbortSignal.timeout(20_000),
+  const response = await send(endpoint, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20_000),
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload) });
+  if (response.redirected) throw new Error('Workloop observation redirect was rejected.');
   if (!response.ok) throw new Error(`Workloop rejected the observation (${response.status}).`);
   return response.json();
 }
