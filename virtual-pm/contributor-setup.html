@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Virtual PM Contributor · Workloop</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#1f1d22;background:#f8f7fa}*{box-sizing:border-box}body{margin:0}main{max-width:820px;margin:auto;padding:28px 24px 90px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid #d9d5df;padding-bottom:24px}a{color:#5935b2}header a{font-weight:650}h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,72px);font-weight:400;letter-spacing:-.055em;line-height:1.05;margin:72px 0 20px}h2{font-size:25px;letter-spacing:-.035em;margin:44px 0 12px}p,li{font-size:17px;line-height:1.55}p.lead{font-size:20px;max-width:680px;color:#514d58}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{overflow-x:auto;white-space:pre-wrap;word-break:break-word;background:#211d29;color:#faf8ff;border-radius:12px;padding:20px;font-size:15px;line-height:1.55}ul{padding-left:24px}li+li{margin-top:8px}.note{padding:17px 19px;background:#f1edfb;border-radius:12px;margin-top:30px}.note p{margin:0}@media(max-width:500px){main{padding:20px 16px 60px}h1{margin-top:48px}pre{padding:15px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><strong>✳ Workloop</strong><a href="./">Back to Virtual PM</a></header>
+    <h1>One contributor skill.</h1>
+    <p class="lead">Install Virtual PM Contributor in your coding agent. It records source-linked work and builds a local pod and personal preview. The current pilot still needs a registered project, task mapping, and access checks before it can share updates automatically.</p>
+    <h2>Install in Codex</h2>
+    <pre><code>npx skills@latest add amitdialpad/amitdialpad.github.io --skill virtual-pm-contributor -g -a codex</code></pre>
+    <h2>Install in Claude Code</h2>
+    <pre><code>npx skills@latest add amitdialpad/amitdialpad.github.io --skill virtual-pm-contributor -g -a claude-code</code></pre>
+    <p>Use Node.js 22.20 or newer. Both commands were checked with isolated installs. The skill contains the same instructions and scripts for both agents.</p>
+    <h2>What happens next</h2>
+    <ul>
+      <li>Keep working in your project. The agent can use the skill after meaningful work to inspect local Git and registered documents.</li>
+      <li>Mapped commits appear as <strong>Working</strong> with a source link. Unmapped changes and uncertain authorship stay in <strong>Needs review</strong>.</li>
+      <li>The skill generates local pod and personal pages and a Confluence checkpoint proposal. A trusted project worker checks the latest page version before any shared update.</li>
+    </ul>
+    <div class="note"><p><strong>Pilot status.</strong> Installing the skill does not join a pod, grant publishing rights, update Confluence, or mark work Done. Those automatic steps are being tested. The separate <a href="https://amitdialpad.github.io/adacities-deploy/">AdaCities publishing skill</a> stays with the trusted publisher.</p></div>
+  </main>
+</body>
+</html>
