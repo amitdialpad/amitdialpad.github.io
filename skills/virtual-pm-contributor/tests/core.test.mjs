@@ -57,6 +57,24 @@ test('unmapped code is held instead of being assigned to an unrelated task', () 
   assert.ok(!model.accepted.some(event => event.title === 'Unmapped work'));
 });
 
+test('multiple registered project paths exclude unrelated shared-repository commits', () => {
+  const { repo, configPath } = fixture();
+  mkdirSync(join(repo, 'skill'));
+  writeFileSync(join(repo, 'skill', 'guide.md'), 'contributor setup\n');
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-qm', 'Update contributor skill');
+  writeFileSync(join(repo, 'other.txt'), 'another project\n');
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-qm', 'Unrelated project update');
+  const raw = JSON.parse(readFileSync(configPath, 'utf8'));
+  raw.sources.repositories[0].subdirectories = ['src', 'skill'];
+  raw.sources.repositories[0].taskMap.push({ title: 'Contributor skill', paths: ['skill/'] });
+  writeFileSync(configPath, JSON.stringify(raw));
+  const model = makeModel(loadConfig(configPath), collect(loadConfig(configPath)));
+  assert.ok(model.accepted.some(event => event.title === 'Update contributor skill'));
+  assert.ok(![...model.accepted, ...model.held].some(event => event.title === 'Unrelated project update'));
+});
+
 test('local output renders source links, escapes untrusted titles, and does not expose absolute document paths', () => {
   const { root, configPath } = fixture();
   const config = loadConfig(configPath);

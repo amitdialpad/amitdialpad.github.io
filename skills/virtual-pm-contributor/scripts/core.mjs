@@ -49,7 +49,9 @@ function commitEvents(config, repoConfig) {
   const repo = repoConfig.path;
   const limit = Math.min(Math.max(Number(repoConfig.maxCommits ?? 30), 1), 200);
   const format = '%H%x1f%an%x1f%ae%x1f%aI%x1f%s%x1e';
-  const selector = repoConfig.subdirectory ? ['--', repoConfig.subdirectory] : [];
+  const selectedPaths = repoConfig.subdirectories ?? (repoConfig.subdirectory ? [repoConfig.subdirectory] : []);
+  if (!Array.isArray(selectedPaths) || selectedPaths.some(path => typeof path !== 'string' || !/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*\/?$/.test(path))) throw new Error('Invalid repository path filter');
+  const selector = selectedPaths.length ? ['--', ...selectedPaths] : [];
   const raw = git(repo, 'log', `-n${limit}`, `--format=${format}`, ...selector);
   const events = [];
   for (const record of raw.split('\x1e')) {
