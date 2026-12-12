@@ -19,4 +19,4 @@ The first pilot is one contributor on one project. A later second-person test mu
 
 ## Installation
 
-After this skill is published in the shared repository, install it with the standard Agent Skills installer for Codex or Claude Code. The identical `SKILL.md` and scripts serve both agents. A local checkout can be used to test it before publishing. The current local pilot has a project-specific configuration and should not be packaged as the reusable skill.
+The skill is published in the shared repository and installs with the standard Agent Skills installer for Codex or Claude Code. The identical `SKILL.md` and scripts serve both agents. The current local pilot has a project-specific configuration and is not packaged as the reusable skill.
