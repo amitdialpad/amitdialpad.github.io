@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -109,7 +109,7 @@ export function makeModel(config, events, previous = null) {
     sourceDigest,
     accepted,
     held,
-    limits: ['A local contributor registry and Git author metadata are source evidence, not company account verification or Owners membership.', 'A code change can mean Working; Done and Released require reviewed acceptance.', 'This local build does not write to Confluence, AdaCities, GitHub or Jira.']
+    limits: ['A local contributor registry and Git author metadata are source evidence, not company account verification or Owners membership.', 'A code change can mean Working; Done and Released require reviewed acceptance.', 'Personal previews must stay local until the host enforces per-person access.', 'This local build does not write to Confluence, AdaCities, GitHub or Jira.']
   };
 }
 
@@ -118,21 +118,25 @@ function eventList(events, empty) {
   return `<ol class="events">${events.map(event => `<li><div class="event-top"><span class="badge">${safeText(event.state)}</span><time datetime="${safeText(event.occurredAt)}">${safeText(new Date(event.occurredAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}</time></div><h3>${safeText(event.title)}</h3><p>${safeText(event.kind === 'code' ? `Code by ${event.actor.name}` : `Document: ${event.actor.basis}`)}${event.tasks.length ? ` · ${safeText(event.tasks.join(', '))}` : ''}</p>${safeUrl(event.source.url) ? `<a href="${safeText(event.source.url)}" target="_blank" rel="noopener noreferrer">View source</a>` : `<span class="source-version">Source version ${safeText(event.source.version.slice(0, 12))}</span>`}</li>`).join('')}</ol>`;
 }
 
-function personalFile(config, person) {
-  return person.email.toLowerCase() === config.person.email.toLowerCase() ? 'personal.html' : `person-${sha(person.email.toLowerCase()).slice(0, 12)}.html`;
-}
-
 function page(config, model, view, person = config.person) {
   const personal = view === 'personal';
   const title = personal ? `${person.name} · updates` : `${config.project.name} · pod update`;
   const items = personal ? model.accepted.filter(event => event.actor.email.toLowerCase() === person.email.toLowerCase()) : model.accepted;
+  const held = personal ? model.held.filter(event => event.actor?.email?.toLowerCase() === person.email.toLowerCase()) : model.held;
   const other = personal ? 'This view includes only source-linked work attributed to this person.' : 'This project view includes source-linked work across contributors.';
-  const links = config.contributors.map(contributor => `<a href="${personalFile(config, contributor)}" ${personal && contributor.email.toLowerCase() === person.email.toLowerCase() ? 'aria-current="page"' : ''}>${safeText(contributor.name)}</a>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeText(title)}</title><style>:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#201f25;background:#f8f7fa}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:28px 20px 80px}header{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:16px 0 28px;border-bottom:1px solid #dedbe5}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#6042c8}h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:34px 0 12px}h2{font-size:23px;margin:35px 0 14px}h3{font-size:17px;margin:10px 0 6px}p{line-height:1.5}.lead{font-size:18px;max-width:650px;color:#514d58}.panel{background:#fff;border:1px solid #e2dfe8;border-radius:16px;padding:18px 20px;margin-top:28px}.events{list-style:none;padding:0;margin:0;display:grid;gap:12px}.events li{border:1px solid #e7e4ec;border-radius:12px;padding:17px}.event-top{display:flex;justify-content:space-between;gap:12px;color:#67616e;font-size:14px}.badge{border-radius:999px;background:#f2edff;color:#5335ad;padding:4px 10px;font-weight:650}.empty{color:#67616e}.source-version{font-size:14px;color:#67616e}.held{border-color:#e2d5ad;background:#fffcf3}.held summary{cursor:pointer;font-weight:650}.held li{background:#fff}footer{padding-top:30px;font-size:14px;color:#67616e}@media(max-width:560px){main{padding:18px 14px 56px}.panel{padding:16px}nav{width:100%;justify-content:flex-start}h1{margin-top:28px}}</style></head><body><main><header><strong>Virtual PM · local pilot</strong><nav><a href="pod.html" ${!personal ? 'aria-current="page"' : ''}>Pod</a>${links}</nav></header><h1>${safeText(title)}</h1><p class="lead">${safeText(other)} This page was built locally from the project’s actual registered sources.</p><section class="panel" aria-labelledby="activity-title"><h2 id="activity-title">Recorded work</h2>${eventList(items, 'No source-linked work has been recorded for this view yet.')}</section><details class="panel held"><summary>Needs review · ${model.held.length}</summary><p>These items are held out of the main update until their ownership or task mapping is confirmed.</p>${eventList(model.held, 'No held items.')}</details><section class="panel"><h2>Project knowledge</h2><p>${config.project.confluenceUrl ? `<a href="${safeText(config.project.confluenceUrl)}" target="_blank" rel="noopener noreferrer">Open the Virtual PM Confluence home</a>` : 'No Confluence home registered.'}</p><p>The local Confluence update draft is available for review. No live page was changed by this build.</p></section><footer>Source digest ${safeText(model.sourceDigest.slice(0, 12))} · Built ${safeText(new Date(model.generatedAt).toLocaleString('en-US'))} · Local preview</footer></main></body></html>`;
+  const links = `<a href="personal.html" ${personal ? 'aria-current="page"' : ''}>My updates</a>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeText(title)}</title><style>:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#201f25;background:#f8f7fa}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:28px 20px 80px}header{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:16px 0 28px;border-bottom:1px solid #dedbe5}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#6042c8}h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:34px 0 12px}h2{font-size:23px;margin:35px 0 14px}h3{font-size:17px;margin:10px 0 6px}p{line-height:1.5}.lead{font-size:18px;max-width:650px;color:#514d58}.panel{background:#fff;border:1px solid #e2dfe8;border-radius:16px;padding:18px 20px;margin-top:28px}.events{list-style:none;padding:0;margin:0;display:grid;gap:12px}.events li{border:1px solid #e7e4ec;border-radius:12px;padding:17px}.event-top{display:flex;justify-content:space-between;gap:12px;color:#67616e;font-size:14px}.badge{border-radius:999px;background:#f2edff;color:#5335ad;padding:4px 10px;font-weight:650}.empty{color:#67616e}.source-version{font-size:14px;color:#67616e}.held{border-color:#e2d5ad;background:#fffcf3}.held summary{cursor:pointer;font-weight:650}.held li{background:#fff}footer{padding-top:30px;font-size:14px;color:#67616e}@media(max-width:560px){main{padding:18px 14px 56px}.panel{padding:16px}nav{width:100%;justify-content:flex-start}h1{margin-top:28px}}</style></head><body><main><header><strong>Virtual PM · local pilot</strong><nav><a href="pod.html" ${!personal ? 'aria-current="page"' : ''}>Pod</a>${links}</nav></header><h1>${safeText(title)}</h1><p class="lead">${safeText(other)} This page was built locally from the project’s actual registered sources.</p><section class="panel" aria-labelledby="activity-title"><h2 id="activity-title">Recorded work</h2>${eventList(items, 'No source-linked work has been recorded for this view yet.')}</section><details class="panel held"><summary>Needs review · ${held.length}</summary><p>These items are held out of the main update until their ownership or task mapping is confirmed.</p>${eventList(held, 'No held items.')}</details><section class="panel"><h2>Project knowledge</h2><p>${config.project.confluenceUrl ? `<a href="${safeText(config.project.confluenceUrl)}" target="_blank" rel="noopener noreferrer">Open the Virtual PM Confluence home</a>` : 'No Confluence home registered.'}</p><p>The local Confluence update draft is available for review. No live page was changed by this build.</p></section><footer>Source digest ${safeText(model.sourceDigest.slice(0, 12))} · Built ${safeText(new Date(model.generatedAt).toLocaleString('en-US'))} · Local preview</footer></main></body></html>`;
 }
 
 export function render(config, model) {
   mkdirSync(config.output, { recursive: true });
+  // Older local builds generated every contributor's page in one folder. Remove
+  // only files carrying that exact generated filename and page signature.
+  for (const name of readdirSync(config.output).filter(name => /^person-[a-f0-9]{12}\.html$/.test(name))) {
+    const path = join(config.output, name);
+    const content = readFileSync(path, 'utf8');
+    if (content.startsWith('<!doctype html><html lang="en">') && content.includes('Virtual PM · local pilot') && content.includes('Local preview')) unlinkSync(path);
+  }
   const files = {
     'model.json': `${JSON.stringify(model, null, 2)}\n`,
     'pod.html': page(config, model, 'pod'),
@@ -140,7 +144,6 @@ export function render(config, model) {
     'index.html': `<meta http-equiv="refresh" content="0;url=pod.html"><a href="pod.html">Open the local pod preview</a>`,
     'confluence-update.html': `<h2>Proposed project checkpoint</h2><p>Local draft only. Review against the current Confluence version before any write.</p><ul>${model.accepted.map(event => `<li>${safeText(event.title)} — ${safeText(event.state)}. ${safeUrl(event.source.url) ? `<a href="${safeText(event.source.url)}">Source</a>.` : `Source version ${safeText(event.source.version.slice(0, 12))}.`} QA: ${safeText(event.qa)}. No completion claim.</li>`).join('')}</ul><p>${model.held.length} item(s) held for attribution or mapping review. They must not appear as verified progress.</p>`
   };
-  for (const contributor of config.contributors) files[personalFile(config, contributor)] = page(config, model, 'personal', contributor);
   for (const [name, content] of Object.entries(files)) {
     const destination = join(config.output, name);
     if (!existsSync(destination) || readFileSync(destination, 'utf8') !== content) writeFileSync(destination, content);

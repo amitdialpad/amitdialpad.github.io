@@ -15,7 +15,7 @@ This is the contributor-facing part of Virtual PM. A contributor installs this o
 4. After meaningful work, run `node <skill-folder>/scripts/cli.mjs inspect [project.json]`, then `node <skill-folder>/scripts/cli.mjs build [project.json]`. Inspect the local pod and personal pages plus `confluence-update.html`. The build reads registered sources and never writes to Confluence, Jira, GitHub or AdaCities.
 5. Show the source and actual status. A commit can show **Working**; it cannot show **Done**, release or QA success. A local document without verified authorship stays held. Preserve held items and source failures instead of filling gaps with a guess.
 
-The first pilot is one contributor on one project. A later second-person test must verify identity, pod membership, access and correct attribution before publishing a team view. Do not send invitations or messages as part of capture. Do not publish raw source paths, credentials, private page bodies or customer data.
+The first pilot is one contributor on one project. A later second-person test must verify identity, pod membership, access and correct attribution before publishing a team view. The local build writes only the configured contributor's personal page; its pod page and `model.json` still contain project-wide evidence. Keep all generated pages and data local until the hosting service enforces pod and per-person authorization. Do not send invitations or messages as part of capture. Do not publish raw source paths, credentials, private page bodies or customer data.
 
 ## Installation
 

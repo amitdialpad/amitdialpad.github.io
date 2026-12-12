@@ -124,7 +124,7 @@ test('changed task mapping changes the digest and rebuild timestamp', () => {
   assert.ok(second.held.some(event => event.kind === 'code'));
 });
 
-test('two registered contributors get separate personal views from one pod event set', () => {
+test('a local personal preview excludes other contributors and never creates their pages', () => {
   const { repo, configPath } = fixture();
   git(repo, 'config', 'user.name', 'Josh Test');
   git(repo, 'config', 'user.email', 'josh@example.com');
@@ -136,14 +136,44 @@ test('two registered contributors get separate personal views from one pod event
   writeFileSync(configPath, JSON.stringify(raw));
   const config = loadConfig(configPath);
   const model = makeModel(config, collect(config));
+  model.held.push({ ...model.held[0], id: 'held:josh', title: 'Josh private review', actor: { name: 'Josh Test', email: 'josh@example.com' } });
+  model.held.push({ ...model.held[0], id: 'held:unknown', title: 'Unknown private review', actor: { name: 'Unknown', email: 'unknown@example.com' } });
   render(config, model);
-  const joshFile = readdirSync(config.output).find(file => /^person-[a-f0-9]{12}\.html$/.test(file));
-  assert.ok(joshFile);
   const pod = readFileSync(join(config.output, 'pod.html'), 'utf8');
   const amit = readFileSync(join(config.output, 'personal.html'), 'utf8');
-  const josh = readFileSync(join(config.output, joshFile), 'utf8');
+  assert.ok(!readdirSync(config.output).some(file => /^person-[a-f0-9]{12}\.html$/.test(file)));
   assert.ok(pod.includes('Build second project feature'));
-  assert.ok(josh.includes('Build second project feature'));
+  assert.ok(pod.includes('Josh private review'));
   assert.ok(!amit.includes('Build second project feature'));
-  assert.ok(josh.includes('Code by Josh Test'));
+  assert.ok(!amit.includes('Josh private review'));
+  assert.ok(!amit.includes('Unknown private review'));
+  assert.ok(!amit.includes('person-'));
+  assert.ok(!amit.includes('josh@example.com'));
+  const amitHeldCount = model.held.filter(event => event.actor?.email?.toLowerCase() === 'amit@example.com').length;
+  assert.ok(amit.includes(`Needs review · ${amitHeldCount}`));
+
+  const joshConfig = { ...config, person: raw.contributors[1], output: join(config.output, 'josh-local') };
+  const joshModel = makeModel(joshConfig, collect(joshConfig));
+  joshModel.held.push({ ...model.held.find(event => event.id === 'held:josh') });
+  render(joshConfig, joshModel);
+  const josh = readFileSync(join(joshConfig.output, 'personal.html'), 'utf8');
+  assert.ok(josh.includes('Build second project feature'));
+  assert.ok(josh.includes('Josh private review'));
+  assert.ok(!josh.includes('Build project feature'));
+  assert.ok(!josh.includes('Unknown private review'));
+  assert.ok(!josh.includes('person-'));
+});
+
+test('a rebuild removes older generated cross-contributor preview files only', () => {
+  const { configPath } = fixture();
+  const config = loadConfig(configPath);
+  const model = makeModel(config, collect(config));
+  const old = join(config.output, 'person-0123456789ab.html');
+  const unrelated = join(config.output, 'person-abcdefabcdef.html');
+  mkdirSync(config.output, { recursive: true });
+  writeFileSync(old, '<!doctype html><html lang="en"><title>Virtual PM · local pilot</title>Local preview');
+  writeFileSync(unrelated, 'A user-created file with a matching name');
+  render(config, model);
+  assert.ok(!readdirSync(config.output).includes('person-0123456789ab.html'));
+  assert.equal(readFileSync(unrelated, 'utf8'), 'A user-created file with a matching name');
 });
