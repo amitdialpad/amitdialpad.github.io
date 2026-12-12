@@ -14,7 +14,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Workloop, back to top"><span class="wordmark-symbol" aria-hidden="true">✳</span> Workloop</a>
-    <nav aria-label="Main navigation"><a href="#loop">How it works</a><a href="#real-projects">Live projects</a></nav>
+    <nav aria-label="Main navigation"><a href="#loop">How it works</a><a href="#contributor-flow">Contributor flow</a><a href="#real-projects">Projects</a></nav>
     <a class="header-external" href="#install">Get started <span aria-hidden="true">↗</span></a>
   </header>
 
@@ -26,8 +26,8 @@
         <div class="hero-side">
           <p>Workloop turns one shared plan into a live view of tasks, owners, blockers, decisions, and QA results. When code is pushed, matching progress and mapped checks update automatically.</p>
           <div class="hero-actions">
-            <a class="hero-action" href="./projects.html?project=dialbot">Explore live projects <span aria-hidden="true">↗</span></a>
-            <button type="button" class="text-action" data-copy-target="combined-setup-line" data-copy-label="Workloop setup" data-copy-feedback="hero-copy-feedback">Copy setup instruction <span aria-hidden="true">↗</span></button>
+            <a class="hero-action" href="./projects.html?project=dialbot">Explore project snapshots <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="#contributor-flow">See the new contributor flow <span aria-hidden="true">↗</span></a>
             <a class="text-action" href="https://workloop-hackathon-amit.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the private Workloop app for invited users (opens in a new tab)">Private app · invited users <span aria-hidden="true">↗</span></a>
             <p id="hero-copy-feedback" role="status" aria-live="polite"></p>
           </div>
@@ -70,7 +70,7 @@
     <section class="real-projects page-width" id="real-projects" aria-labelledby="real-projects-title">
       <div class="real-projects-heading">
         <h2 id="real-projects-title">See the actual work.</h2>
-        <p>Our pod uses Workloop to build Dial Bot and Workloop itself. Open either project for current tasks, owners, decisions, activity, and QA results.</p>
+        <p>Our pod used Workloop to build Dial Bot and Workloop itself. Open either project for its saved tasks, owners, decisions, activity, and QA results. Check the snapshot date before treating it as current.</p>
       </div>
       <div class="real-project-cards" aria-label="Public project snapshots">
         <a class="real-project-card" href="./projects.html?project=dialbot">
@@ -104,23 +104,32 @@
       </div>
     </section>
 
+    <section class="contributor-flow page-width" id="contributor-flow" aria-labelledby="contributor-flow-title">
+      <div class="contributor-flow-heading"><span class="flow-eyebrow">THE NEXT WORKLOOP PILOT</span><h2 id="contributor-flow-title">One install. Then keep working.</h2><p>We are building a contributor skill around the existing Workloop plan and QA tools. This is the intended journey for a pod member, starting with a one-person local proof before a second colleague joins.</p></div>
+      <ol class="contributor-steps">
+        <li><span>01 / INSTALL</span><h3>Use your coding agent.</h3><p>Install Virtual PM Contributor in Codex or Claude Code. No separate pod picker or publishing login for contributors.</p></li>
+        <li><span>02 / WORK</span><h3>Work as usual.</h3><p>Code and plan changes carry source links. Project association and identity are checked; anything unclear is held for review.</p></li>
+        <li><span>03 / CHECK</span><h3>Keep proof beside progress.</h3><p>Mapped code can show Working. QA shows pass, fail, or not run. People decide when work is Done.</p></li>
+        <li><span>04 / SHARE</span><h3>Use one verified record.</h3><p>A project worker will maintain the Confluence home, pod view, and each contributor’s permitted personal update from that evidence.</p></li>
+      </ol>
+      <div class="contributor-flow-status"><strong>What works today</strong><p>The existing Workloop plan and QA setup and the AdaCities publisher are available. The contributor skill now builds a source-linked local pod and personal preview. Automatic pod discovery, Confluence updates, and multi-person attribution remain unverified pilot work.</p></div>
+    </section>
+
     <section class="setup" id="install" aria-labelledby="install-title">
       <div class="page-width">
-        <div class="setup-heading"><h2 id="install-title">Bring the plan and checks<br /><span>into your repo.</span></h2><p>Paste the setup instruction into your coding agent. Ask it to prove a real push-triggered plan update and QA run before calling setup complete.</p></div>
-        <p class="visually-hidden" id="combined-setup-line">Set up Workloop in this repo using https://amitdialpad.github.io/virtual-pm/agent-setup.md. Install its shared plan and QA checks, map our real tasks and scenarios, then prove a branch-push plan update and a QA report. Never mark Done from a commit or test alone.</p>
+        <div class="setup-heading"><h2 id="install-title">One skill for<br /><span>contributors.</span></h2><p>Start with the same Virtual PM Contributor skill in Codex or Claude Code. The trusted publishing worker uses the separate AdaCities skill.</p></div>
         <div class="setup-list">
           <article class="setup-item">
-            <div><span class="setup-number">01 / PLAN</span><h3>Keep the plan moving.</h3><p>Goal, decisions, owners, next action, and code activity in one shared plan.</p></div>
-            <div class="setup-control"><button type="button" class="copy-button" data-copy-target="setup-line" data-copy-label="Plan setup" data-copy-feedback="pm-copy-feedback">Copy plan setup <span aria-hidden="true">↗</span></button><a href="./agent-setup.md">Setup guide →</a><p class="copy-feedback" id="pm-copy-feedback" role="status" aria-live="polite"></p></div>
-            <details><summary>See the instruction</summary><p id="setup-line">Set up Workloop's shared plan in this repo using https://amitdialpad.github.io/virtual-pm/agent-setup.md. Map our real goal, owners, decisions, open work, and next proof. Prove a branch-push plan update. Never mark Done from a commit alone.</p></details>
+            <div><span class="setup-number">01 / CONTRIBUTOR</span><h3>Install once in your agent.</h3><p>The skill collects source-linked project evidence and builds a local pod and personal preview. It does not give every teammate publishing access.</p></div>
+            <div class="setup-control"><a href="./contributor-setup.md">Read contributor setup →</a></div>
+            <details><summary>See the install commands</summary><p>Codex: npx skills@latest add amitdialpad/amitdialpad.github.io --skill virtual-pm-contributor -g -a codex<br />Claude Code: npx skills@latest add amitdialpad/amitdialpad.github.io --skill virtual-pm-contributor -g -a claude-code</p></details>
           </article>
           <article class="setup-item">
-            <div><span class="setup-number">02 / QA CHECKS</span><h3>Check the proof.</h3><p>Mapped scenarios show pass, fail, or not run, with gaps kept visible.</p></div>
-            <div class="setup-control"><button type="button" class="copy-button" data-copy-target="qa-setup-line" data-copy-label="QA setup" data-copy-feedback="qa-copy-feedback">Copy QA setup <span aria-hidden="true">↗</span></button><a href="./qa-setup.md">Setup guide →</a><p class="copy-feedback" id="qa-copy-feedback" role="status" aria-live="polite"></p></div>
-            <details><summary>See the instruction</summary><p id="qa-setup-line">Set up Workloop's QA checks beside our shared plan using https://amitdialpad.github.io/virtual-pm/qa-setup.md. Map each real use case to a plan task, add the code checks we can actually run, leave live user proof explicit, and show me the first report and a GitHub Actions run. Do not call unmapped cases passed.</p></details>
+            <div><span class="setup-number">02 / EXISTING WORKLOOP</span><h3>Keep the current plan and checks.</h3><p>Teams with the branch-push Workloop setup can retain its living plan and QA workflows while the new contributor flow is tested.</p></div>
+            <div class="setup-control"><a href="./agent-setup.md">Existing setup guide →</a><a href="./qa-setup.md">QA setup guide →</a></div>
           </article>
         </div>
-        <p class="setup-truth">Code activity and mapped checks update automatically. People still record decisions and decide when work is Done.</p>
+        <p class="setup-truth">The one-install contributor journey is in pilot. Today’s branch-push setup still needs a real task map and successful GitHub Actions check. No skill installation by itself proves a pod, Confluence update, or release.</p>
       </div>
     </section>
 
@@ -128,6 +137,6 @@
       <div class="origin-grid"><h2 id="origin-title">Made in the middle<br />of <span>making.</span></h2><div><p>We needed this while building Dial Bot. So we made a way for the plan and its proof to move with the people doing the work.</p><div class="origin-links"><a href="https://amitdialpad.github.io/dialbot/">See Dial Bot <span aria-hidden="true">↗</span></a><a href="https://amitdialpad.github.io/tap/">See Tap <span aria-hidden="true">↗</span></a></div></div></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="page-width"><span class="maker-credit">Workloop · Made on hackathon day one by <a href="https://epd-team.apps.dialpadhq.com/profile/amit.ayre@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Amit’s EPD profile (opens in a new tab)">Amit</a>, <a href="https://epd-team.apps.dialpadhq.com/profile/yacine.khraimeche@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Yacine Khraimeche’s EPD profile (opens in a new tab)">Yacine</a>, Jimut, and Vishal. Feedback and polish by <a href="https://epd-team.apps.dialpadhq.com/profile/josh.everhart@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Joshua Everhart’s EPD profile (opens in a new tab)">Joshua Everhart</a>.</span><div><a href="#install">Get started</a><a href="./agent-setup.md">Setup guide</a></div></div></footer>
+  <footer class="site-footer"><div class="page-width"><span class="maker-credit">Workloop · Made on hackathon day one by <a href="https://epd-team.apps.dialpadhq.com/profile/amit.ayre@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Amit’s EPD profile (opens in a new tab)">Amit</a>, <a href="https://epd-team.apps.dialpadhq.com/profile/yacine.khraimeche@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Yacine Khraimeche’s EPD profile (opens in a new tab)">Yacine</a>, Jimut, and Vishal. Feedback and polish by <a href="https://epd-team.apps.dialpadhq.com/profile/josh.everhart@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Joshua Everhart’s EPD profile (opens in a new tab)">Joshua Everhart</a>.</span><div><a href="#install">Get started</a><a href="./contributor-setup.md">Contributor setup</a></div></div></footer>
 </body>
 </html>
