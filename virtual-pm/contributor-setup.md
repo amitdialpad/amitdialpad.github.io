@@ -4,7 +4,7 @@ One contributor skill works in local Codex and Claude Code. The same skill recor
 
 ## Install the skill
 
-After the updated Workloop repository is published, use the installer for your coding agent. Node.js 22.20 or newer is required by `skills`.
+Use the published installer for your coding agent. Node.js 22.20 or newer is required by `skills`.
 
 ```sh
 # Codex
@@ -31,6 +31,6 @@ node skills/virtual-pm-contributor/scripts/cli.mjs build
 - A held-items section for ambiguous authorship or unmapped work.
 - A local Confluence checkpoint proposal. A trusted project worker must compare that proposal with the current Confluence page and its version before writing. This script never writes there.
 
-The first local pilot uses one person's real project sources. A second contributor will test identity, access, attribution and multi-pod routing later. The trusted publishing worker continues to use the separate [AdaCities publishing skill](https://amitdialpad.github.io/adacities-deploy/) to update a shared reader page after source and audience checks.
+The active pilot pod and hosted private Workloop project currently include Amit only. The trusted publishing worker continues to use the separate [AdaCities publishing skill](https://amitdialpad.github.io/adacities-deploy/) to update a shared reader page after source and audience checks. These connections and the one-install experience must pass Amit's end-to-end test before they are described as automatic.
 
 The existing public Workloop project pages are published snapshots. Their timestamp and source links matter; they are not proof that this new end-to-end contributor journey is already automated.

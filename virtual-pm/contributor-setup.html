@@ -13,7 +13,7 @@
   <main>
     <header><strong>✳ Workloop</strong><a href="./">Back to Virtual PM</a></header>
     <h1>One contributor skill.</h1>
-    <p class="lead">Install Virtual PM Contributor in your coding agent. It records source-linked work and builds a local pod and personal preview. The current pilot still needs a registered project, task mapping, and access checks before it can share updates automatically.</p>
+    <p class="lead">Install Virtual PM Contributor in Codex or Claude Code, then keep working in your project. It can prepare source-linked project and personal previews locally. The current one-person pilot is connecting that evidence to its registered pod, private project, and shared updates.</p>
     <h2>Install in Codex</h2>
     <pre><code>npx skills@latest add amitdialpad/amitdialpad.github.io --skill virtual-pm-contributor -g -a codex</code></pre>
     <h2>Install in Claude Code</h2>
@@ -23,9 +23,9 @@
     <ul>
       <li>Keep working in your project. The agent can use the skill after meaningful work to inspect local Git and registered documents.</li>
       <li>Mapped commits appear as <strong>Working</strong> with a source link. Unmapped changes and uncertain authorship stay in <strong>Needs review</strong>.</li>
-      <li>The skill generates local pod and personal pages and a Confluence checkpoint proposal. A trusted project worker checks the latest page version before any shared update.</li>
+      <li>The skill generates local pod and personal pages and a Confluence checkpoint proposal. These local files are not shared pages. A trusted worker must check identity, audience, and the latest page version before any shared update.</li>
     </ul>
-    <div class="note"><p><strong>Pilot status.</strong> Installing the skill does not join a pod, grant publishing rights, update Confluence, or mark work Done. Those automatic steps are being tested. The separate <a href="https://amitdialpad.github.io/adacities-deploy/">AdaCities publishing skill</a> stays with the trusted publisher.</p></div>
+    <div class="note"><p><strong>What works now.</strong> The skill installed successfully in isolated Codex and Claude Code checks. Amit's pilot pod and private Workloop project exist, and a real mapped code change passed Actions and appeared as In progress in Workloop. Installing the skill does not yet register a project, grant publishing rights, update Confluence, or mark work Done. The separate <a href="https://amitdialpad.github.io/adacities-deploy/">AdaCities publishing skill</a> stays with the trusted publisher.</p></div>
   </main>
 </body>
 </html>

@@ -1,67 +1,23 @@
-# Workloop: what to test
+# Workloop: the current Virtual PM pilot
 
-This folder contains the submitted public Workloop site and its existing
-[repository plan and QA setup](agent-setup.md). That setup installs a branch
-workflow into a chosen repository: mapped code changes can move Open work to
-Working, and mapped checks produce a QA report. It does not create a private
-hosted project or mark work Done.
+This folder contains the public Workloop site and the [contributor setup guide](contributor-setup.html). Public project snapshots explain the idea; they are not the private project or proof that the complete journey works.
 
-The separate [private Workloop app](https://workloop-hackathon-amit.netlify.app/)
-is deployed as an invite-only hackathon pilot. Its
-[deployed source](https://github.com/amitdialpad/workloop-adoption-proof-20261117/tree/deploy/workloop-netlify/workloop-app)
-is on a separate branch. One owner account has tested the hosted app, and a
-real [code-observation Action](https://github.com/amitdialpad/workloop-adoption-proof-20261117/actions/runs/44824702387)
-and [plan Action](https://github.com/amitdialpad/workloop-adoption-proof-20261117/actions/runs/44824702373)
-have run. **The complete journey with two distinct hosted accounts has not
-yet been verified.** The steps below are the remaining acceptance check.
+The [private Workloop app](https://workloop-hackathon-amit.netlify.app/) is an invite-only pilot. Amit is the sole member of the active Virtual PM pod in Owners and of the hosted pilot project. Its execution plan has reached revision 2. A real mapped contributor-skill change passed GitHub Actions and appeared in Workloop as **In progress** with a commit link. This proves the repository-observation path for that change, not automatic pod routing or publishing. No second person's account is part of the current test.
 
-## Hosted pilot prerequisites
+## Intended contributor journey
 
-- Two invited `@dialpad.com` test accounts for the hosted Workloop app. The
-  app has its own database and uses invite-only sign-in.
-- A sanitized Markdown plan with a `Tasks` or `Next steps` list. Use no customer
-  data, credentials, or sensitive meeting notes for this trial.
-- A test GitHub repository with a named branch, a real Actions QA command,
-  and permission to set one Actions secret and one Actions variable.
-- The deployed Workloop source and its skill helper. The public GitHub Pages
-  URL is a project showcase, not the private service origin.
+1. Install [Virtual PM Contributor](contributor-setup.html) in Codex or Claude Code once, then continue ordinary project work. The skill does not grant site access or publishing credentials.
+2. The project checks the signed-in contributor, Owners membership, source link, and task mapping. Unclear work waits for review. A mapped code push can show **Working**; it never means **Done** by itself.
+3. The private Workloop project shows the plan, work, activity, and actual QA result. The Confluence home keeps the deeper plan and verified checkpoints. A permitted pod update and Amit's cross-project Team Updates page should derive from the same checked evidence.
 
-## Repeatable two-person check
+The one-install experience is a goal of this pilot. Installing the skill currently produces local previews and still needs registered project sources and guarded publishing before updates flow automatically.
 
-1. **Sign in and import.** The owner opens the [private Workloop app](https://workloop-hackathon-amit.netlify.app/),
-   selects **Continue with Dialpad**, and signs in with the first invited
-   account. From the deployed source's `workloop-app/` directory, run
-   `export WORKLOOP_API_URL=https://workloop-hackathon-amit.netlify.app` followed
-   by `node .agents/skills/workloop/scripts/workloop.mjs import /absolute/path/to/PLAN.md`.
-   Complete the browser device sign-in. The helper must return a private
-   project link. Repeating the same import must return the same project.
-2. **Inspect the source.** Open the project. Revision 1 must contain the exact
-   chosen Markdown. Clear action items must appear as sourced Open work.
-   A checked box in the plan must not appear as verified Done. Ambiguous owner
-   matches must remain unclaimed.
-3. **Invite and revise.** In People, invite the second test account. That person
-   signs in, opens the same project, chooses a pod role, and proposes a plan
-   replacement with a source reference. The owner accepts it. Both accounts
-   must see revision 2 and the attributed Activity event after refresh. A
-   proposal against the old revision must be rejected without replacing the
-   current plan. An uninvited account must see no project content.
-4. **Connect code and checks.** The owner opens **QA → Connect repository**,
-   enters `owner/repo`, its branch, and at least one task-to-code-path mapping.
-   Use an exact file or a folder prefix ending in `/`. The form returns a
-   one-time observer token and observation endpoint. Store the token only in
-   the repository's Actions secret `WORKLOOP_OBSERVER_TOKEN`, and the endpoint
-   in its Actions variable `WORKLOOP_OBSERVATION_URL`. Save them before leaving
-   the page; the token is shown only once. Add the source branch's
-   `examples/github-actions/workloop-observe.yml` workflow to that repository,
-   and make its QA step run a real project check. Review the workflow before
-   enabling it. Reconnecting rotates the token and clears the previous QA
-   result until a new run arrives.
-5. **Prove a push.** Push a change on the bound branch that touches one mapped
-   path. Verify the actual Actions run and then refresh Workloop. The matching
-   task must move from Open to In progress with a commit link; Activity must
-   show the observation; QA must show PASS, FAIL, or NOT RUN with the source
-   run link. Replaying the same observation must not duplicate it. No code
-   push or passing check may mark a task Done or claim live product acceptance.
+## Amit's one-person test drive
 
-The existing public project pages remain read-only snapshots, not this private
-hosted flow. The linked source and Action runs may require GitHub access.
+1. Sign in to the private Workloop app and open the Virtual PM pilot project. Confirm the revision 2 plan, Amit-only membership, and tasks.
+2. Connect the relevant repository and branch in **QA**. Map an exact file or folder prefix to the work it represents. The one-time observer token belongs only in a GitHub Actions secret; the endpoint belongs in an Actions variable. Review the workflow's real QA command before enabling it.
+3. Push a real change to a mapped path. Verify the GitHub Actions run and its PASS, FAIL, or NOT RUN report, then verify Workloop shows the commit, Activity, and **Working** state once. No push marks a task Done.
+4. Check that Owners membership, Workloop's signed-in event, and the project source agree. Hold anything ambiguous. Read the current Confluence version, add only an audience-safe checkpoint, and read it back without overwriting a human edit.
+5. Check the permitted pod and personal updates against the same accepted event. Keep private Workloop details out of the broader Confluence and Team Updates audiences.
+
+The repository-observation check has passed for one real change. Owners-backed automatic routing, unattended Confluence maintenance, and the permitted update pages still need end-to-end proof. The current public [plan and QA setup](agent-setup.md) remains available for existing projects; the Virtual PM contributor pilot does not overwrite it.
