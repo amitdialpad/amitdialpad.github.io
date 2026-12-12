@@ -1,0 +1,71 @@
+name: Virtual PM contributor evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'virtual-pm/**'
+      - 'skills/virtual-pm-contributor/**'
+      - '.github/workflows/virtual-pm-observe.yml'
+      - '.github/scripts/workloop-observe.mjs'
+      - '.github/scripts/virtual-pm-qa-report.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pushed revision
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Run contributor checks
+        id: checks
+        continue-on-error: true
+        run: |
+          mkdir -p virtual-pm-qa
+          node --test skills/virtual-pm-contributor/tests/*.test.mjs > virtual-pm-qa/tap.txt 2>&1
+
+      - name: Record the actual QA outcome
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          VIRTUAL_PM_CHECK_OUTCOME: ${{ steps.checks.outcome }}
+        run: node .github/scripts/virtual-pm-qa-report.mjs
+
+      - name: Keep the QA evidence
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: virtual-pm-qa-${{ github.run_id }}
+          path: virtual-pm-qa/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Send project-scoped Workloop observation
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          WORKLOOP_OBSERVATION_URL: ${{ vars.WORKLOOP_OBSERVATION_URL }}
+          WORKLOOP_OBSERVER_TOKEN: ${{ secrets.WORKLOOP_OBSERVER_TOKEN }}
+          WORKLOOP_QA_REPORT: ${{ github.workspace }}/virtual-pm-qa/report.json
+        run: |
+          if [ -z "$WORKLOOP_OBSERVATION_URL" ] || [ -z "$WORKLOOP_OBSERVER_TOKEN" ]; then
+            echo 'Workloop observation is not configured; QA artifact is retained.'
+            exit 0
+          fi
+          node .github/scripts/workloop-observe.mjs
+
+      - name: Keep a failing check visible in GitHub
+        if: steps.checks.outcome == 'failure'
+        run: exit 1
