@@ -24,6 +24,8 @@ node skills/virtual-pm-contributor/scripts/cli.mjs build
 
 `init` creates a local contributor configuration from Git identity and the repository origin. It does not select a pod or assume the Git identity proves a company account. If the task map is empty, code is held for review rather than assigned to an invented task. A project owner can register the real plan, paths, Confluence home, and permitted sources in the local configuration. An existing Workloop branch-push workflow continues to follow the [plan and QA setup guide](agent-setup.md); the new skill does not overwrite it.
 
+For the hosted pilot, the agent runs `node <installed-skill-folder>/scripts/cli.mjs connect` from the project repository. The first run may ask for a Workloop device sign-in. The skill uses the signed-in account's member projects and the repository's exact GitHub origin and watched branch; it never asks the contributor to choose a pod by hand. A mismatch or multiple bound projects remain held. A `matched` result identifies a member-accessible project, **not** verified GitHub authorship or Owners membership.
+
 ## What the first build produces
 
 - A local pod page with source-linked project activity.

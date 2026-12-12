@@ -10,7 +10,7 @@ The [private Workloop app](https://workloop-hackathon-amit.netlify.app/) is an i
 2. The project checks the signed-in contributor, Owners membership, source link, and task mapping. Unclear work waits for review. A mapped code push can show **Working**; it never means **Done** by itself.
 3. The private Workloop project shows the plan, work, activity, and actual QA result. The Confluence home keeps the deeper plan and verified checkpoints. A permitted pod update and Amit's cross-project Team Updates page should derive from the same checked evidence.
 
-The one-install experience is a goal of this pilot. Installing the skill currently produces local previews and still needs registered project sources and guarded publishing before updates flow automatically.
+The contributor skill now finds a signed-in member's private Workloop project when exactly one project is bound to the current GitHub repository and watched branch. That check worked with Amit's hosted pilot. It does not infer Owners membership or prove that the Git author is the signed-in person. The existing owner-configured Action records mapped pushes; local previews remain optional and shared publishing still needs its own checks.
 
 ## Amit's one-person test drive
 

@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { collect, loadConfig, makeModel, render } from './core.mjs';
+import { connectHostedProject } from './hosted.mjs';
 
 const [command, configArg] = process.argv.slice(2);
 function git(cwd, ...args) {
@@ -34,9 +35,18 @@ function init() {
   process.stdout.write(`Created local contributor configuration: ${target}\nProject and identity came from Git. No pod membership or task mapping was inferred.\n`);
 }
 
-if (!['init', 'build', 'inspect'].includes(command)) {
-  process.stderr.write('Usage: node cli.mjs init|build|inspect [project.json]\n');
+if (!['connect', 'init', 'build', 'inspect'].includes(command)) {
+  process.stderr.write('Usage: node cli.mjs connect|init|build|inspect [project.json]\n');
   process.exitCode = 2;
+} else if (command === 'connect') {
+  try {
+    const result = await connectHostedProject();
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    if (result.status !== 'matched') process.exitCode = 3;
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
+    process.exitCode = 1;
+  }
 } else {
   try {
     if (command === 'init') {
