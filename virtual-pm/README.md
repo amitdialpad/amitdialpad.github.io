@@ -2,7 +2,7 @@
 
 This folder contains the public Workloop site and the [contributor setup guide](contributor-setup.html). Public project snapshots explain the idea; they are not the private project or proof that the complete journey works.
 
-The [private Workloop app](https://workloop-hackathon-amit.netlify.app/) is an invite-only pilot. Amit is the sole member of the active Virtual PM pod in Owners and of the hosted pilot project. Its execution plan has reached revision 2. A real mapped contributor-skill change passed GitHub Actions and appeared in Workloop as **In progress** with a commit link. This proves the repository-observation path for that change, not automatic pod routing or publishing. No second person's account is part of the current test.
+The [private Workloop app](https://workloop-hackathon-amit.netlify.app/) is an invite-only pilot. The first test used Amit's account and the revision 2 plan. A real mapped change passed GitHub Actions and appeared in Workloop as **In progress** with a commit link. This proves the repository-observation path for that change, not automatic personal attribution, pod routing, or publishing. Josh's pairing test is being prepared; he needs verified Owners pod membership and private Workloop access before testing with his account.
 
 ## Intended contributor journey
 
@@ -12,12 +12,12 @@ The [private Workloop app](https://workloop-hackathon-amit.netlify.app/) is an i
 
 The contributor skill now finds a signed-in member's private Workloop project when exactly one project is bound to the current GitHub repository and watched branch. That check worked with Amit's hosted pilot. It does not infer Owners membership or prove that the Git author is the signed-in person. The existing owner-configured Action records mapped pushes; local previews remain optional and shared publishing still needs its own checks.
 
-## Amit's one-person test drive
+## Contributor test and project checks
 
-1. Sign in to the private Workloop app and open the Virtual PM pilot project. Confirm the revision 2 plan, Amit-only membership, and tasks.
-2. Connect the relevant repository and branch in **QA**. Map an exact file or folder prefix to the work it represents. The one-time observer token belongs only in a GitHub Actions secret; the endpoint belongs in an Actions variable. Review the workflow's real QA command before enabling it.
-3. Push a real change to a mapped path. Verify the GitHub Actions run and its PASS, FAIL, or NOT RUN report, then verify Workloop shows the commit, Activity, and **Working** state once. No push marks a task Done.
-4. Check that Owners membership, Workloop's signed-in event, and the project source agree. Hold anything ambiguous. Read the current Confluence version, add only an audience-safe checkpoint, and read it back without overwriting a human edit.
-5. Check the permitted pod and personal updates against the same accepted event. Keep private Workloop details out of the broader Confluence and Team Updates audiences.
+1. The project owner grants the contributor Owners pod and private Workloop project access. The contributor installs the skill, runs `connect` from the project repository, signs in, and checks that the correct project appears without choosing a pod.
+2. The contributor makes one real change in a watched path and pushes it. Workloop should show the source link, **Working** state, and actual QA result. A push never marks a task Done or proves who authored the code.
+3. The project owner verifies the repository and branch mapping in **QA**. The observer token stays in a GitHub Actions secret; its endpoint stays in an Actions variable. The owner reviews the actual QA command before enabling it. Contributors do not need publishing credentials.
+4. The trusted worker checks current Owners membership, Workloop's signed-in event, source, and task mapping. It holds ambiguity. It reads the current Confluence version, writes only an audience-safe checkpoint, and reads it back without overwriting a human edit.
+5. The worker checks permitted pod and personal updates against the same accepted event. Private Workloop details stay out of the broader Confluence and Team Updates audiences.
 
-The repository-observation check has passed for one real change. Owners-backed automatic routing, unattended Confluence maintenance, and the permitted update pages still need end-to-end proof. The current public [plan and QA setup](agent-setup.md) remains available for existing projects; the Virtual PM contributor pilot does not overwrite it.
+The repository-observation check has passed for one real change. A second person's access and work have not yet been verified. GitHub account linking and a signed workflow for push-initiator attribution are not live. Owners-backed personal routing and unattended Confluence and update-page maintenance still need end-to-end proof. The current public [plan and QA setup](agent-setup.md) remains available for existing projects; the Virtual PM contributor pilot does not overwrite it.

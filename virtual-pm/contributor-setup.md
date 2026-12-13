@@ -33,6 +33,6 @@ For the hosted pilot, the agent runs `node <installed-skill-folder>/scripts/cli.
 - A held-items section for ambiguous authorship or unmapped work.
 - A local Confluence checkpoint proposal. A trusted project worker must compare that proposal with the current Confluence page and its version before writing. This script never writes there.
 
-The active pilot pod and hosted private Workloop project currently include Amit only. The trusted publishing worker continues to use the separate [AdaCities publishing skill](https://amitdialpad.github.io/adacities-deploy/) to update a shared reader page after source and audience checks. These connections and the one-install experience must pass Amit's end-to-end test before they are described as automatic.
+The first hosted pilot test used Amit's account. Josh's pairing test requires verified Owners pod membership and a private Workloop project invitation. GitHub account linking and signed push-initiator attribution are not live, so a commit cannot be credited to a person automatically. The trusted publishing worker continues to use the separate [AdaCities publishing skill](https://amitdialpad.github.io/adacities-deploy/) to update a shared reader page after source and audience checks. These connections and the one-install experience must pass the two-person test before they are described as automatic.
 
 The existing public Workloop project pages are published snapshots. Their timestamp and source links matter; they are not proof that this new end-to-end contributor journey is already automated.
