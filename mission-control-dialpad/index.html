@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Mission Control for Dialpad: a clear, source-backed view of project work and the agents helping with it.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mission Control for Dialpad</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Mission Control for Dialpad, top of page">
+        <svg class="mission-mark" width="25" height="25" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="5" r="3" fill="currentColor"/>
+          <path d="M6 18C6 14.686 10.477 12 16 12C21.523 12 26 14.686 26 18M16 12V18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="6" cy="25" r="2.75" fill="currentColor"/><circle cx="16" cy="25" r="2.75" fill="currentColor"/><circle cx="26" cy="25" r="2.75" fill="currentColor"/>
+        </svg>
+        <span>Mission Control</span>
+      </a>
+      <span class="header-context">Dialpad pilot</span>
+      <nav aria-label="Page sections"><a href="#how-it-works">How it works</a><a href="#pilot">Pilot status</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">A private project view for Dialpad</p>
+      <h1 id="hero-title">See the work.<br><span>Know what is proven.</span></h1>
+      <p class="hero-copy">Mission Control brings checked project tasks and agent activity into one calm view. People can see what is moving, inspect the source, and tell a finished agent run from accepted project work.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="https://labs.amitayre.com/skills/mission-control/">Explore the open-source skill <span aria-hidden="true">↗</span></a>
+        <a class="secondary-action" href="#pilot">See the Dialpad pilot <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="preview-section wrap" aria-labelledby="preview-title">
+      <div class="section-kicker"><h2 id="preview-title">The project at a glance</h2><span>Illustrative layout · no internal work shown</span></div>
+      <div class="app-frame" role="img" aria-label="Illustrative Mission Control team board with five work states and a checked source">
+        <div class="frame-bar"><span class="frame-wordmark"><svg width="19" height="19" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="5" r="3" fill="currentColor"/><path d="M6 18C6 14.686 10.477 12 16 12C21.523 12 26 14.686 26 18M16 12V18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="25" r="2.75" fill="currentColor"/><circle cx="16" cy="25" r="2.75" fill="currentColor"/><circle cx="26" cy="25" r="2.75" fill="currentColor"/></svg>Mission Control</span><span class="frame-nav">Personal&nbsp;&nbsp; <strong>Team</strong></span></div>
+        <div class="frame-body">
+          <div class="frame-heading"><div><strong>Team progress</strong><small>Checked project plan · partial coverage</small></div><span class="frame-button">Copy context for AI</span></div>
+          <div class="frame-owner"><span class="owner-dot">A</span><div><strong>Project owner</strong><small>Work states are sourced; delivery and QA are checked separately.</small></div></div>
+          <p class="board-swipe">Swipe the board to see all five states <span aria-hidden="true">→</span></p>
+          <div class="board" aria-hidden="true">
+            <div class="lane"><span>Not started <b>2</b></span><div class="mini-card">Prepare a capability slice<small>Owner · not started</small></div><div class="mini-card">Plan release checks<small>Owner · not started</small></div></div>
+            <div class="lane"><span>Attention <b>1</b></span><div class="mini-card">Resolve an open decision<small>Review needed</small></div></div>
+            <div class="lane"><span>In progress <b>1</b></span><div class="mini-card">Review the first flow<small>Owner · in progress</small></div></div>
+            <div class="lane"><span>Completed <b>0</b></span><p>Accepted work appears here.</p></div>
+            <div class="lane"><span>Deferred <b>0</b></span><p>Deferred work stays visible.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="preview-note">The real board runs locally and reads only sources its user can access. The illustration above does not show the pilot project or any private tasks.</p>
+    </section>
+
+    <section class="how-section wrap" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-intro"><p class="eyebrow">The workflow</p><h2 id="how-title">One project view, grounded in the work.</h2></div>
+      <div class="steps">
+        <article><span class="step-number">01</span><h3>Check the sources</h3><p>Read the project’s authorized Confluence plan and task list. Keep the source version, owner, and evidence with each update.</p></article>
+        <article><span class="step-number">02</span><h3>See the work</h3><p>The Team board groups human-owned tasks by work state. A separate Personal view can show local agent runs in Codex; Claude Code support is being verified.</p></article>
+        <article><span class="step-number">03</span><h3>Review what changed</h3><p>Open a task to follow its source. Implementation, delivery, and QA stay separate. An agent finishing a run never marks a feature complete.</p></article>
+      </div>
+    </section>
+
+    <section class="pilot-section" id="pilot" aria-labelledby="pilot-title"><div class="wrap pilot-grid">
+      <div><p class="eyebrow">Dialpad pilot</p><h2 id="pilot-title">Start with a real project. Keep its sources intact.</h2><p>The first local board uses an existing Dialpad project’s checked Confluence page and Jira task list. It is read-only and does not change that project’s plan, tickets, or product code.</p></div>
+      <div class="pilot-list"><div><span class="state-pill">Working locally</span><p>Checked tasks appear in the branded Mission Control Team board.</p></div><div><span class="state-pill">Being verified</span><p>Optional Claude Code agent activity and repeatable source refresh.</p></div><div><span class="state-pill">Next</span><p>A permissioned shared view for teams, after access and source checks pass.</p></div></div>
+    </div></section>
+
+    <section class="closing wrap"><h2>A clearer daily picture, with the evidence behind it.</h2><p>Mission Control is built to reduce status chasing. The pilot proves each connection before it becomes an automatic team workflow.</p><a href="https://labs.amitayre.com/skills/mission-control/">View the open-source Mission Control <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer wrap"><span>Mission Control for Dialpad · Local pilot</span><span>Built from Amit Ayre’s open-source Mission Control. <a href="https://labs.amitayre.com/skills/mission-control/">About the original <span aria-hidden="true">↗</span></a></span></footer>
+</body>
+</html>
